@@ -5,6 +5,8 @@
 
 # CivilizationOS
 
+[![Small wooden houses with lit windows ranged on both sides of a central wooden dome, each joined to it by a copper thread, with a spool of copper wire behind. AI-generated illustration.](docs/media/hero.webp)](docs/media/hero-loop.mp4)
+
 [![CI](https://github.com/zaidwhy/CivilizationOS/actions/workflows/ci.yml/badge.svg)](https://github.com/zaidwhy/CivilizationOS/actions/workflows/ci.yml)
 ![Tests](https://img.shields.io/badge/tests-76%20api%20%2B%20214%20benchmark%20passed%2C%201%20skipped-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
