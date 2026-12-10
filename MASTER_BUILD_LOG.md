@@ -1581,3 +1581,14 @@ checked out at `research/tcmf_paper/paper/`.
 - Measured (`research/tcmf_paper/audit/results/linker.md`): synthetic, old and moderately similar cause, true root linked 0 -> 458 of 500, precision 0.64 -> 0.88; unrelated links unchanged in every regime; the paper's premise regime (old, dissimilar cause) unchanged at 0 of 500.
 - Verified: `pytest api/tests` 93 passed (83 before; 10 new, shown failing on the old code); tcmfbench 214 passed, 1 skipped; audit suite 25 passed; CI on PR #16 green; merged as 53d5912. Audit REPORT.md addendum updated.
 - Not verified: thresholds for nomic and MiniLM were fitted on the pairs they were scored on; no live engine run with Ollama; Tier B not rerun; extra embed calls per crisis not timed. Render redeploy confirmed by Zaid in the dashboard.
+
+## 2026-12-10 - EACL SRW mentor review addressed; submission kit built
+
+- Mentor review (7 Dec; W1 accessibility, W2 benchmark unclear, W3 benchmark encodes the assumptions, W4 contribution) addressed in the private paper repo (`research/tcmf_paper/paper`, srw/main_srw_long.tex): story-first abstract (198 words), Problem setup paragraph, "What is designed in" paragraph, contributions split into derived vs measured, Appendix D (generator steps + one full instance), shapes table moved to an appendix to stay in 8 pages.
+- New `research/tcmf_paper/tcmfbench/show_example.py`: prints scenario r0000 end to end from cached embeddings; Appendix D is its output.
+- New `paper/make_supplement.py` (private repo): anonymized supplementary zip from git-tracked bench files + the 11 api modules, refuses on any identifying string.
+- Independent read found 7 issues, all fixed after checking against code/results; notably the shapes "+ need" column is the exact per-scenario threshold (uses gold labels), and lambda=6 clears the uniform bound 1/(b_i-b_j) in only 85% of six-event chains, so it is a calibration, not a prediction.
+- Verified: paper builds, 0 undefined refs, 0 overfull, main text ends p8; supplement from a clean unzip: tcmfbench 214 passed, 1 skipped.
+- Decided: keep the TCMF name (ACL guide only bars identifying info in the submission); keep deployed root-favoring weights (flipping them would invert the weak-ancestor fallback at depth 0.5; mismatch stated in Limitations).
+- `.venv` recreated with uv (Python 3.12) + pymupdf.
+- Next: Zaid reads page 1, submits non-archival on OpenReview on 14 Dec 2026 (deadline 15 Dec) with TCMF-SRW-Long-Submission.pdf + TCMF-SRW-Supplement.zip from Atlas/Research/TCMF.
