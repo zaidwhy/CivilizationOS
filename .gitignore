@@ -52,3 +52,6 @@ CLAUDE.md
 
 # brainstorming mockups (local only)
 .superpowers/
+
+# pip freeze of a deleted local venv, kept on disk to rebuild it; not the project dependency list
+requirements-frozen*.txt
